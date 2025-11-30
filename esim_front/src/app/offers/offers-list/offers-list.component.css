@@ -1,0 +1,22 @@
+<div class="container mt-4">
+  <h3>Offres eSIM pour {{ country }} <i class="bi bi-geo-alt"></i></h3>
+  <div class="row">
+    <div class="col-md-4 mb-4" *ngFor="let offer of offers">
+      <div class="card h-100">
+        <div class="card-body">
+          <h5 class="card-title">{{ offer.description }}</h5>
+          <p class="card-text">
+            Data: {{ offer.dataAmount }}<br>
+            Validité: {{ offer.validityDays }} jours<br>
+            Prix: {{ offer.price }} €<br>
+            Opérateur: {{ offer.country }}
+          </p>
+          <!-- Bouton commander (étape suivante) -->
+          <button class="btn btn-success">
+            <i class="bi bi-bag"></i> Commander
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

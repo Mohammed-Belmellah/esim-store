@@ -1,0 +1,15 @@
+<div class="container mt-5" *ngIf="offer">
+  <h2>Commander cette offre eSIM</h2>
+  <div class="card">
+    <div class="card-body">
+      <h5 class="card-title">{{ offer?.description }}</h5>
+      <p><strong>Données :</strong> {{ offer?.dataAmount }}</p>
+      <p><strong>Validité :</strong> {{ offer?.validityDays }} jours</p>
+      <p><strong>Prix :</strong> {{ offer?.price }} €</p>
+      <button class="btn btn-primary" (click)="validerCommande()">
+        Valider la commande
+      </button>
+    </div>
+  </div>
+</div>
+

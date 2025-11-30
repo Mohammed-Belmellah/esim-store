@@ -1,0 +1,33 @@
+<h2>Commande validée !</h2>
+
+<div *ngIf="order; else noOrder">
+  <p>
+    Merci pour votre commande.<br>
+    ID de commande : {{ order.id }}<br>
+    Quantité : {{ order.quantity }}<br>
+    Statut : {{ order.status }}<br>
+  </p>
+  <div *ngIf="offer">
+    <h3>Votre offre eSIM</h3>
+    <p>Titre : {{ offer.title }}</p>
+    <p>Description : {{ offer.description }}</p>
+    <p>Pays : {{ offer.country }}</p>
+    <p>Données : {{ offer.dataAmount }}</p>
+    <p>Validité : {{ offer.validityDays }} jours</p>
+    <p>Opérateur : {{ offer.operator }}</p>
+    <div *ngIf="offer.codeQR">
+
+      <!-- Composant QR Code styling -->
+      <div *ngIf="offer?.codeQR">
+        <p>QR Code :</p>
+        <img [src]="'https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=' + encode(offer.codeQR)" alt="QR Code eSIM" style="max-width: 200px;">
+
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<ng-template #noOrder>
+  <p>Aucune commande trouvée.</p>
+</ng-template>

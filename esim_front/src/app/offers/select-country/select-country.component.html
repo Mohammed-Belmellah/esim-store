@@ -1,0 +1,12 @@
+<div class="container mt-5">
+  <h2 class="mb-4">Choisissez votre pays <i class="bi bi-globe"></i></h2>
+  <div class="input-group mb-3">
+    <select class="form-select" [(ngModel)]="selectedCountry">
+      <option *ngFor="let country of countries" [value]="country">{{country}}</option>
+    </select>
+    <button class="btn btn-primary" (click)="goToOffers()">
+      Voir les offres <i class="bi bi-arrow-right-circle"></i>
+    </button>
+  </div>
+</div>
+

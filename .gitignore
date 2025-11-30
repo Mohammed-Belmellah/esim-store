@@ -1,0 +1,4 @@
+# Create this file at esim-store/.gitignore
+.idea/
+.vscode/
+*.DS_Store
